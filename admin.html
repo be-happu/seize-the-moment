@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>STM · Админка</title>
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#060607">
+  <link href="fonts.css" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23fff'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23111' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<!-- вход -->
+<form class="login glass" id="login">
+  <div class="logo">STM</div>
+  <h1>Админка</h1>
+  <p>Тикеты, заявки и идеи клана</p>
+  <input id="lName" placeholder="Твоё имя (видно в ответах)" maxlength="40" autocomplete="nickname" required>
+  <input id="lKey" type="password" placeholder="Пароль админки" autocomplete="current-password" required>
+  <button class="btn main" id="lBtn">Войти</button>
+  <small id="lErr"></small>
+</form>
+
+<!-- панель -->
+<div class="app" id="app" hidden>
+  <aside class="side glass">
+    <header class="side__head">
+      <div class="logo sm">STM</div>
+      <div><b>Админка</b><small id="meName"></small></div>
+      <button class="icon" id="logout" title="Выйти">⎋</button>
+    </header>
+    <nav class="tabs">
+      <button class="tab on" data-tab="tickets">Тикеты <em id="cTickets"></em></button>
+      <button class="tab" data-tab="ideas">Идеи <em id="cIdeas"></em></button>
+      <button class="tab" data-tab="players">Игроки <em id="cPlayers" class="gray"></em></button>
+    </nav>
+    <div class="pfilters" id="pfilters" hidden>
+      <input class="search" id="pSearch" placeholder="Поиск по нику…" autocomplete="off">
+      <div class="filters">
+        <button class="chip on" data-pf="all">Все</button>
+        <button class="chip" data-pf="clan">Клан</button>
+        <button class="chip" data-pf="green">Зелёные</button>
+        <button class="chip" data-pf="staff">Руководство</button>
+        <button class="chip" data-pf="site">Были на сайте</button>
+      </div>
+    </div>
+    <div class="filters" id="filters">
+      <button class="chip on" data-f="all">Все</button>
+      <button class="chip" data-f="verify">Заявки</button>
+      <button class="chip" data-f="complaint">Жалобы</button>
+      <button class="chip" data-f="question">Вопросы</button>
+    </div>
+    <div class="list" id="list"></div>
+  </aside>
+
+  <main class="main glass" id="main">
+    <div class="empty" id="empty"><div class="logo">STM</div><p>Выбери тикет слева</p></div>
+
+    <section class="chatview" id="chatview" hidden>
+      <header class="chat__head">
+        <button class="icon back" id="back">‹</button>
+        <div class="chat__who"><b id="cTitle"></b><small id="cSub"></small></div>
+        <div class="chat__act" id="cActs"></div>
+      </header>
+      <div class="msgs" id="msgs"></div>
+      <div class="quick" id="quick"></div>
+      <form class="composer" id="composer">
+        <textarea id="msgInput" rows="1" maxlength="1500" placeholder="Ответ… (Enter — отправить, Shift+Enter — новая строка)"></textarea>
+        <button class="send" aria-label="Отправить"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+      </form>
+    </section>
+
+    <section class="ideasview" id="ideasview" hidden>
+      <header class="chat__head"><button class="icon back" id="back2">‹</button><div class="chat__who"><b>Идеи</b><small>из канала 💡┃идеи</small></div>
+        <div class="chips2"><button class="chip on" data-sort="new">Новые</button><button class="chip" data-sort="top">Топ</button></div></header>
+      <div class="ideas" id="ideas"></div>
+    </section>
+
+    <section class="playerview" id="playerview" hidden>
+      <header class="chat__head"><button class="icon back" id="back3">‹</button><div class="chat__who"><b>Игрок</b><small id="pSub"></small></div></header>
+      <div class="pcard" id="pcard"></div>
+    </section>
+  </main>
+</div>
+
+<div class="toast glass" id="toast"></div>
+
+<script src="config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
